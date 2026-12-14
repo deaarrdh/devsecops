@@ -114,8 +114,6 @@ Dans la partie **Diagrammes**, j'ai cliqué sur **Ajouter un nouveau diagramme**
 
 > Le niveau 0 est la vue d'ensemble de l'application : un seul schéma avec tous les grands éléments.
 
-> **Capture 1** — Formulaire du modèle MediRDV rempli (titre, auteur, réviseur, description, diagramme STRIDE).
-
 📷 *[Voir la capture dans la version illustrée](https://hackmd.io/@deaarrdh2/B1dEMOaemg)*
 
 En ouvrant le diagramme, on arrive sur un canevas vide, avec les éléments à gauche et les panneaux Propriétés et Menaces en bas :
@@ -158,8 +156,6 @@ J'ai ouvert le diagramme, puis pour chaque élément :
 
 > Les cases cochées sur les stockages servent à l'analyse : **Conserve les identifiants** signale une cible de valeur, **Encrypté** indique que les données sont chiffrées au repos, **Est un journal** signale un stockage qui sert de preuve.
 
-> **Capture 2** — Propriétés de la Base de données MediRDV (cases Encrypté et Conserve les identifiants cochées).
-
 📷 *[Voir la capture dans la version illustrée](https://hackmd.io/@deaarrdh2/B1dEMOaemg)*
 
 Propriétés des autres éléments :
@@ -200,10 +196,6 @@ Le DFD avec les flux nommés :
 
 📷 *[Voir la capture dans la version illustrée](https://hackmd.io/@deaarrdh2/B1dEMOaemg)*
 
-> **Captures 3** — Propriétés de chaque flux, de F1 à F10 (nom, protocole, cases cochées).
-
-📷 *[Voir la capture dans la version illustrée](https://hackmd.io/@deaarrdh2/B1dEMOaemg)*
-
 ### 5.3 Placer les frontières de confiance
 
 J'ai fait glisser **Trust Boundary** depuis le panneau **Délimitations**, puis je l'ai déplacée et étirée pour qu'elle coupe les bons flux. Je l'ai nommée dans **Propriétés** et j'ai ajouté une description.
@@ -217,12 +209,6 @@ J'ai fait glisser **Trust Boundary** depuis le panneau **Délimitations**, puis 
 | FC3 | Système / Prestataire externe | F8, F9 | Les données sortent vers un prestataire qu'on ne contrôle pas. |
 
 > Une frontière de confiance marque l'endroit où les données changent de niveau de confiance. Tous les flux qui la traversent doivent être analysés en priorité.
-
-> **Capture 4** — Les trois frontières de confiance FC1, FC2 et FC3 placées sur le diagramme.
-
-📷 *[Voir la capture dans la version illustrée](https://hackmd.io/@deaarrdh2/B1dEMOaemg)*
-
-> **Capture 5** — DFD complet : 7 éléments, 10 flux et 3 frontières.
 
 📷 *[Voir la capture dans la version illustrée](https://hackmd.io/@deaarrdh2/B1dEMOaemg)*
 
@@ -304,7 +290,7 @@ Threat Dragon numérote les menaces dans l'ordre de création, de **#1** à **#1
 - **#13 Motif médical dans le SMS :** Le texte du SMS contient le motif du rendez-vous, donc le fournisseur et l'opérateur voient une donnée de santé.
 - **#14 Envoi massif de SMS abusifs :** Un attaquant crée de faux rendez-vous en masse, ce qui déclenche des milliers de SMS payants qui épuisent le crédit du compte.
 
-### Captures de création des menaces
+### Création des menaces dans Threat Dragon
 
 **#1 Vol de compte patient**
 
@@ -322,7 +308,7 @@ Threat Dragon numérote les menaces dans l'ordre de création, de **#1** à **#1
 
 📷 *[Voir la capture dans la version illustrée](https://hackmd.io/@deaarrdh2/B1dEMOaemg)*
 
-> Sur cette capture, la ligne « Mesures de mitigation : vide. » avait été ajoutée par erreur dans la description. Je l'ai retirée avant d'appliquer.
+> Sur cette image, la ligne « Mesures de mitigation : vide. » avait été ajoutée par erreur dans la description. Je l'ai retirée avant d'appliquer.
 
 **#5 Jeton d'accès volé ou forgé**
 
@@ -374,8 +360,6 @@ Threat Dragon numérote les menaces dans l'ordre de création, de **#1** à **#1
 - **#11 est une falsification et pas une répudiation** : l'attaque modifie le contenu du journal. Effacer le journal est le moyen qui permettrait ensuite de nier.
 - **#12 est placée sur le flux F4** : l'attaque se passe pendant le transport de la requête, quand le patient change l'identifiant avant l'envoi.
 - **#13 et #14 sont placées sur F8** : ce flux traverse la frontière FC3 vers un prestataire externe.
-
-> **Capture 6** — `06_dfd_menaces.png` : le DFD avec les 9 éléments menacés en rouge (Patient, Secrétariat médical, Fournisseur SMS, API, Base de données, Journal d'audit, F4 et F8).
 
 📷 *[Voir la capture dans la version illustrée](https://hackmd.io/@deaarrdh2/B1dEMOaemg)*
 
@@ -491,11 +475,9 @@ Maximum 3 rendez-vous actifs par compte patient, CAPTCHA à la création d'un co
 | La contre-mesure de #8 parlait des routes /admin/* alors que la menace parle du secrétariat | Contre-mesure réécrite avec les routes /agendas/* et le rôle secrétaire |
 | La #11 restée au statut Ouvrir | Status passé à **Mitigé** |
 
-> **Capture 7** — `07_dfd_mitige.png` : le DFD sans aucun élément rouge, les 14 menaces sont au statut Mitigé.
-
 📷 *[Voir la capture dans la version illustrée](https://hackmd.io/@deaarrdh2/B1dEMOaemg)*
 
-> Les captures 6 et 7 côte à côte montrent l'avant/après : 9 éléments rouges, puis plus aucun.
+> Les deux diagrammes, avant et après les contre-mesures, montrent la différence : 9 éléments rouges, puis plus aucun.
 
 ---
 
@@ -507,17 +489,11 @@ Chaque scénario montre une **erreur d'analyse fréquente** (avant), puis sa **c
 
 **Étapes :**
 1. Ouvrir la menace **#5** (*Jeton d'accès volé ou forgé*) sur l'API.
-2. Changer le **Type** en **Élévation de privilège**, sans appliquer → capture « avant ».
-3. Remettre le **Type** sur **Usurpation d'identité** → capture « après ».
+2. Changer le **Type** en **Élévation de privilège**, sans appliquer → état « avant ».
+3. Remettre le **Type** sur **Usurpation d'identité** → état « après ».
 4. Cliquer sur **Annuler**.
 
 **Explication :** avec un jeton volé, l'attaquant se fait passer pour un autre patient. Il a **les mêmes droits** que ce patient, pas plus : c'est une **usurpation d'identité (S)**. L'**élévation de privilège (E)**, c'est obtenir **plus de droits que son propre compte**, comme la menace #8. Le bon classement est important, parce que la contre-mesure en dépend : contre S, on **authentifie** (401) ; contre E, on **contrôle les rôles** (403).
-
-> **Capture 8** — `08_scenario1_Avant.png` : Type sur Élévation de privilège.
-
-📷 *[Voir la capture dans la version illustrée](https://hackmd.io/@deaarrdh2/B1dEMOaemg)*
-
-> **Capture 9** — `08_scenario1_Après.png` : Type sur Usurpation d'identité.
 
 📷 *[Voir la capture dans la version illustrée](https://hackmd.io/@deaarrdh2/B1dEMOaemg)*
 
@@ -525,17 +501,11 @@ Chaque scénario montre une **erreur d'analyse fréquente** (avant), puis sa **c
 
 **Étapes :**
 1. Cliquer sur le texte du flux **F8**.
-2. Cocher **Hors du domaine visé** et écrire la raison `Flux géré par le prestataire SMS, pas analysé.` → capture « avant ». La flèche F8 passe en pointillés.
-3. Décocher la case et effacer la raison → capture « après ». F8 retrouve ses menaces #13 et #14.
+2. Cocher **Hors du domaine visé** et écrire la raison `Flux géré par le prestataire SMS, pas analysé.` → état « avant ». La flèche F8 passe en pointillés.
+3. Décocher la case et effacer la raison → état « après ». F8 retrouve ses menaces #13 et #14.
 4. **Sauvegarder**.
 
 **Explication :** F8 traverse la frontière **FC3**, donc les données sortent vers un prestataire qu'on ne contrôle pas. C'est justement un flux à analyser en priorité. L'exclure ferait oublier la fuite du motif médical (#13) et l'envoi massif de SMS (#14). Même si le prestataire gère son propre système, c'est nous qui choisissons ce qu'on lui envoie et combien de fois.
-
-> **Capture 10** — `10_scenario2_avant.png` : F8 hors du domaine visé, flèche en pointillés.
-
-📷 *[Voir la capture dans la version illustrée](https://hackmd.io/@deaarrdh2/B1dEMOaemg)*
-
-> **Capture 11** — `11_scenario2_apres.png` : F8 réintégré, avec ses menaces #13 et #14.
 
 📷 *[Voir la capture dans la version illustrée](https://hackmd.io/@deaarrdh2/B1dEMOaemg)*
 
@@ -543,16 +513,10 @@ Chaque scénario montre une **erreur d'analyse fréquente** (avant), puis sa **c
 
 **Étapes :**
 1. Ouvrir la menace **#5** sur l'API.
-2. Remplacer le texte de **Mesures de mitigation** par `Sécuriser l'API.`, sans appliquer → capture « avant ».
-3. Cliquer sur **Annuler** et rouvrir la #5 : la vraie contre-mesure est toujours là → capture « après ».
+2. Remplacer le texte de **Mesures de mitigation** par `Sécuriser l'API.`, sans appliquer → état « avant ».
+3. Cliquer sur **Annuler** et rouvrir la #5 : la vraie contre-mesure est toujours là → état « après ».
 
 **Explication :** « sécuriser » ne dit ni **quoi** faire, ni **comment** vérifier que c'est fait. La bonne version donne la technique précise (jeton OAuth 2 signé, valable 15 minutes) **et** le résultat attendu au test (401). N'importe qui peut alors vérifier si la mesure est en place.
-
-> **Capture 12** — `12_scenario3_avant.png` : mitigation « Sécuriser l'API. ».
-
-📷 *[Voir la capture dans la version illustrée](https://hackmd.io/@deaarrdh2/B1dEMOaemg)*
-
-> **Capture 13** — `13_scenario3_apres.png` : mitigation précise et testable.
 
 📷 *[Voir la capture dans la version illustrée](https://hackmd.io/@deaarrdh2/B1dEMOaemg)*
 
@@ -577,8 +541,6 @@ Chaque scénario montre une **erreur d'analyse fréquente** (avant), puis sa **c
 - **Modèle :** le fichier `MediRDV.json` est copié dans `C:\HTML\p01_Rrudhani_Deaa\modele`.
 - **Rapport :** dans Threat Dragon, ouvrir le modèle, cliquer sur **Rapport**, puis imprimer la page en **PDF** (Ctrl+P → Microsoft Print to PDF).
 
-> **Capture 14** — Page du modèle MediRDV, avec le bouton **Rapport** en bas.
-
 📷 *[Voir la capture dans la version illustrée](https://hackmd.io/@deaarrdh2/B1dEMOaemg)*
 
 ### 10.2 Arborescence finale
@@ -586,15 +548,7 @@ Chaque scénario montre une **erreur d'analyse fréquente** (avant), puis sa **c
 ```
 C:\HTML\p01_Rrudhani_Deaa\
 ├── Captures\
-│   ├── 01 à 05 : modèle, éléments, flux, frontières, DFD complet
-│   ├── 06_dfd_menaces.png
-│   ├── 07_dfd_mitige.png
-│   ├── 08_scenario1_Avant.png
-│   ├── 08_scenario1_Après.png
-│   ├── 10_scenario2_avant.png
-│   ├── 11_scenario2_apres.png
-│   ├── 12_scenario3_avant.png
-│   └── 13_scenario3_apres.png
+│   └── captures d'écran du TP
 ├── modele\
 │   └── MediRDV.json
 └── P01_Rrudhani_Deaa.pdf
